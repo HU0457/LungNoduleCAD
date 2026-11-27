@@ -1,0 +1,143 @@
+{
+  "dataset": "NoduleMNIST3D (derived from TCIA LIDC-IDRI, patient-level official split)",
+  "counts": {
+    "train": 1158,
+    "val": 165,
+    "test": 310,
+    "test_benign": 246,
+    "test_malignant": 64
+  },
+  "eval_threshold": 0.3,
+  "elapsed_seconds": 539.9,
+  "model_a_2d_central_slice": {
+    "accuracy": 0.671,
+    "balanced_accuracy": 0.7638,
+    "sensitivity": 0.9219,
+    "specificity": 0.6057,
+    "precision": 0.3782,
+    "f1_score": 0.5364,
+    "fpr": 0.3943,
+    "fnr": 0.0781,
+    "brier_score": 0.1406,
+    "roc_auc": 0.8877
+  },
+  "model_b_3d_resnet_only": {
+    "accuracy": 0.7161,
+    "balanced_accuracy": 0.7865,
+    "sensitivity": 0.9062,
+    "specificity": 0.6667,
+    "precision": 0.4143,
+    "f1_score": 0.5686,
+    "fpr": 0.3333,
+    "fnr": 0.0938,
+    "brier_score": 0.1309,
+    "roc_auc": 0.888
+  },
+  "model_c_3d_fusion_raw": {
+    "accuracy": 0.5194,
+    "balanced_accuracy": 0.6856,
+    "sensitivity": 0.9688,
+    "specificity": 0.4024,
+    "precision": 0.2967,
+    "f1_score": 0.4542,
+    "fpr": 0.5976,
+    "fnr": 0.0312,
+    "brier_score": 0.1754,
+    "roc_auc": 0.8618,
+    "ece": 0.2514
+  },
+  "model_c_3d_fusion_calibrated": {
+    "accuracy": 0.6129,
+    "balanced_accuracy": 0.7272,
+    "sensitivity": 0.9219,
+    "specificity": 0.5325,
+    "precision": 0.3391,
+    "f1_score": 0.4958,
+    "fpr": 0.4675,
+    "fnr": 0.0781,
+    "brier_score": 0.1707,
+    "roc_auc": 0.8618,
+    "ece": 0.2342,
+    "temperature": 0.7527
+  },
+  "threshold_tradeoff_real": {
+    "15": {
+      "sens": 100.0,
+      "spec": 5.7,
+      "fnr": 0.0,
+      "fpr": 94.3
+    },
+    "20": {
+      "sens": 98.4,
+      "spec": 26.8,
+      "fnr": 1.6,
+      "fpr": 73.2
+    },
+    "25": {
+      "sens": 95.3,
+      "spec": 41.1,
+      "fnr": 4.7,
+      "fpr": 58.9
+    },
+    "30": {
+      "sens": 92.2,
+      "spec": 53.2,
+      "fnr": 7.8,
+      "fpr": 46.8
+    },
+    "35": {
+      "sens": 90.6,
+      "spec": 60.2,
+      "fnr": 9.4,
+      "fpr": 39.8
+    },
+    "40": {
+      "sens": 85.9,
+      "spec": 70.3,
+      "fnr": 14.1,
+      "fpr": 29.7
+    },
+    "45": {
+      "sens": 81.2,
+      "spec": 74.8,
+      "fnr": 18.8,
+      "fpr": 25.2
+    },
+    "50": {
+      "sens": 76.6,
+      "spec": 77.2,
+      "fnr": 23.4,
+      "fpr": 22.8
+    },
+    "55": {
+      "sens": 75.0,
+      "spec": 78.9,
+      "fnr": 25.0,
+      "fpr": 21.1
+    },
+    "60": {
+      "sens": 70.3,
+      "spec": 82.5,
+      "fnr": 29.7,
+      "fpr": 17.5
+    },
+    "65": {
+      "sens": 67.2,
+      "spec": 85.0,
+      "fnr": 32.8,
+      "fpr": 15.0
+    },
+    "70": {
+      "sens": 64.1,
+      "spec": 87.8,
+      "fnr": 35.9,
+      "fpr": 12.2
+    },
+    "75": {
+      "sens": 56.2,
+      "spec": 90.6,
+      "fnr": 43.8,
+      "fpr": 9.3
+    }
+  }
+}

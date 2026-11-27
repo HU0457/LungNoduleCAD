@@ -1,0 +1,62 @@
+{
+  "dataset": "Kaggle ucimachinelearning/lung-nodule-dataset",
+  "elapsed_seconds": 356.8,
+  "stage1a_classification_and_audit": {
+    "total_dataset_files": {
+      "Healthy": 10292,
+      "Lung_Nodule": 10140,
+      "total_cls_slices": 20432
+    },
+    "audit_sample_size": 2000,
+    "resolutions_detected": [
+      "256x256"
+    ],
+    "exact_duplicate_pairs_in_sample": 713,
+    "near_duplicate_pairs_hamming_le_8": 8791,
+    "approx_patient_clusters": 309,
+    "mean_intra_cluster_hamming": 24.27,
+    "mean_inter_cluster_hamming": 26.93,
+    "random_split_metrics": {
+      "accuracy": 0.96,
+      "balanced_accuracy": 0.9615,
+      "sensitivity": 0.9371,
+      "specificity": 0.9858,
+      "precision": 0.9868,
+      "f1_score": 0.9613,
+      "fpr": 0.0142,
+      "fnr": 0.0629,
+      "brier_score": 0.0284,
+      "roc_auc": 0.9956
+    },
+    "anti_leakage_split_metrics": {
+      "accuracy": 0.9388,
+      "balanced_accuracy": 0.9492,
+      "sensitivity": 0.8983,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 0.9464,
+      "fpr": 0.0,
+      "fnr": 0.1017,
+      "brier_score": 0.0577,
+      "roc_auc": 0.9987
+    },
+    "anti_leakage_split_counts": {
+      "train": 1824,
+      "val": 78,
+      "test": 98
+    }
+  },
+  "stage1b_segmentation": {
+    "total_paired_files_in_dataset": 5070,
+    "used_nonempty_pairs": 600,
+    "split_counts": {
+      "train": 420,
+      "val": 60,
+      "test": 120
+    },
+    "mean_nodule_area_ratio_pct": 1.522,
+    "test_mean_dice": 0.4784,
+    "test_median_dice": 0.5493,
+    "test_mean_iou": 0.3694
+  }
+}

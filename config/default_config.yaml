@@ -1,0 +1,72 @@
+# ==============================================================================
+# 基于胸部CT的肺结节检测与良恶性分类系统 - 全局参数配置文件
+# 架构：两阶段解耦 + 双数据集协同（Kaggle CADe + TCIA LIDC-IDRI CADx）
+# ==============================================================================
+project:
+  name: "LungNoduleCAD"
+  version: "1.0.0"
+  seed: 42
+  deterministic: true
+  output_dir: "outputs"
+
+data:
+  kaggle_root: "./data/kaggle_lung_nodule"
+  kaggle_class_subdir: "Lung_CT_Class_Dataset"
+  kaggle_seg_subdir: "Lung_Nodule_Dataset"
+  lidc_root: "./data/lidc_idri"
+  phash_size: 8
+  phash_hamming_threshold: 8
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+preprocess:
+  lung_window_min_hu: -1000
+  lung_window_max_hu: 400
+  mediastinal_window_min_hu: -160
+  mediastinal_window_max_hu: 240
+  image_size_2d: 256
+  roi_size_3d: [32, 32, 32]
+  target_spacing_mm: [1.0, 1.0, 1.0]
+
+stage1_cade:
+  task: "nodule_detection_and_segmentation"
+  seg_arch: "ResUNet2D"
+  cls_backbone: "densenet121"   # 可选: densenet121 | xception
+  in_channels: 1
+  num_classes: 2                # 0: Healthy, 1: Lung_Nodule
+  batch_size: 32
+  epochs: 40
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  dice_weight: 0.6
+  bce_weight: 0.4
+
+stage2_cadx:
+  task: "malignancy_risk_stratification"
+  arch: "ResNet3D_MorphologyFusion"
+  morphology_features:
+    - "diameter_mm"
+    - "solidity_ratio"
+    - "spiculation_index"
+    - "lobulation_index"
+    - "mean_hu_norm"
+    - "std_hu_norm"
+  exclude_indeterminate_score_3: false
+  batch_size: 16
+  epochs: 60
+  learning_rate: 0.0002
+  weight_decay: 0.0005
+  use_temperature_scaling: true
+
+evaluation:
+  risk_threshold: 0.35
+  froc_fp_rates: [0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+  calibration_bins: 10
+  dca_thresholds: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.70, 0.80]
+  lung_rads_mapping:
+    cat_2_max_prob: 0.15
+    cat_3_max_prob: 0.35
+    cat_4a_max_prob: 0.65
+    cat_4b_min_prob: 0.65
